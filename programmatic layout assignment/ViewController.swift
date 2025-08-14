@@ -7,6 +7,13 @@
 
 import UIKit
 
+extension NSLayoutConstraint {
+    func withPriority(_ priority: UILayoutPriority) -> NSLayoutConstraint {
+        self.priority = priority
+        return self
+    }
+}
+
 class ViewController: UIViewController {
     
     lazy var label: UILabel = {
@@ -62,15 +69,17 @@ class ViewController: UIViewController {
         
         NSLayoutConstraint.activate([
             label.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            label.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10),
+            label.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor).withPriority(.defaultHigh),
             
             image.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            image.centerYAnchor.constraint(equalTo: view.centerYAnchor, constant: -30),
-            image.widthAnchor.constraint(equalToConstant: 210),
-            image.heightAnchor.constraint(equalToConstant: 200),
+            image.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            image.heightAnchor.constraint(equalToConstant: 240).withPriority(.defaultLow),
+            image.widthAnchor.constraint(equalTo: image.heightAnchor, multiplier: 1.0).withPriority(.defaultHigh),
+            image.heightAnchor.constraint(lessThanOrEqualToConstant: 240).withPriority(.defaultHigh),
             
             button.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            button.topAnchor.constraint(equalTo: image.bottomAnchor, constant: 150),
+            button.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -20),
+            button.topAnchor.constraint(greaterThanOrEqualTo: image.bottomAnchor, constant: 20),
             button.widthAnchor.constraint(equalToConstant: 150),
             button.heightAnchor.constraint(equalToConstant: 50),
             
